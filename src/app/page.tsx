@@ -2,28 +2,30 @@
 import Link from "next/link";
 import React from "react";
 import { motion } from "framer-motion";
+import CursorGrid from "@/components/CursorGrid";
 
 export default function Home() {
   return (
     <main className="min-h-screen relative bg-[#0c0c0f] selection:bg-accent selection:text-black overflow-x-hidden font-sans">
-      {/* Right Side Image Space */}
-      <div className="fixed md:absolute right-0 bottom-0 w-full md:w-[45%] h-[50vh] md:h-screen pointer-events-none z-0">
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0f] via-[#0c0c0f]/80 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[#0c0c0f]/80 md:to-[#0c0c0f] z-10 pointer-events-none"></div>
-        
-        <motion.div 
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" as const }}
-          className="absolute right-0 bottom-0 w-full h-[100%] md:h-[85%] flex items-end justify-center md:border-l md:border-white/5 bg-white/[0.01] overflow-hidden"
-        >
-          <div className="w-full h-full bg-zinc-900 absolute inset-0 opacity-20"></div>
-          
-          <div className="relative z-20 mb-8 md:mb-16 flex flex-col items-center">
-            <span className="animate-pulse bg-black/50 backdrop-blur-md border border-accent/20 text-accent font-mono text-xs px-4 py-2 rounded-full">
-              ["Your Portrait Image Here"]
-            </span>
-          </div>
-        </motion.div>
+      {/* Full Page Interactive Grid Background */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <CursorGrid
+          cellSize={60}
+          color="#00ff88"
+          radius={140}
+          falloff="smooth"
+          holdTime={400}
+          fadeDuration={800}
+          lineWidth={1}
+          maxOpacity={0.8}
+          fillOpacity={0.05}
+          gridOpacity={0.05}
+          cellRadius={0}
+          clickPulse={true}
+          pulseSpeed={800}
+        />
+        {/* Subtle vignette/gradient to keep text readable */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#0c0c0f_100%)] opacity-80 z-10"></div>
       </div>
 
       <div className="relative z-10 w-full flex min-h-screen">
