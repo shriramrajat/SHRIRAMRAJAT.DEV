@@ -50,5 +50,5 @@ Intercept the port at `http://localhost:3000`.
 
 ## 📡 Live Telemetry
 *   **Live Instance:** [repoready.online](https://repoready.online)
-*   **Direct Wire:** rajatshriram7@gmail.com
+*   **Direct Wire:** rajatshriram@gmail.com
 *   **Professional Log:** [LinkedIn](https://linkedin.com/in/shriramrajat)
