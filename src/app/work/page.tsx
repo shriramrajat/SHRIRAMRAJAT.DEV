@@ -163,12 +163,12 @@ interface CurvedCardProps {
 }
 
 function CurvedCard({ p, index, total, scrollYProgress, viewW }: CurvedCardProps) {
-  const trackLength = total * CARD_W + (total - 1) * CARD_GAP;
-  const maxCameraX = Math.max(0, trackLength - viewW + RAIL_PAD * 2);
-  
+  // cameraX goes exactly far enough so the last card perfectly centers at the end
+  const maxCameraX = (total - 1) * (CARD_W + CARD_GAP);
   const cameraX = useTransform(scrollYProgress, [0, 1], [0, maxCameraX]);
   
-  const cardAbsoluteCenter = RAIL_PAD + index * (CARD_W + CARD_GAP) + CARD_W / 2;
+  // Set up the track so the first card is perfectly centered when cameraX is 0
+  const cardAbsoluteCenter = viewW / 2 + index * (CARD_W + CARD_GAP);
   
   const screenCenterX = useTransform(cameraX, (cx) => cardAbsoluteCenter - cx);
   const offsetX = useTransform(screenCenterX, (scx) => scx - viewW / 2);
@@ -327,13 +327,12 @@ export default function WorkDirectory() {
 
       {/* ── Horizontal scroll section ────────────────────────────────────────── */}
       {/*
-        Wrapper height = (nCards - 1) × 100vh → each 100vh = one card transition.
-        Inside: sticky panel stays fixed while the user scrolls.
-        Card rail translates horizontally via useTransform on scrollYProgress.
+        Wrapper height controls the scroll distance required.
+        Lower multiplier (e.g. 45vh) means less scrolling needed per card transition.
       */}
       <div
         ref={wrapperRef}
-        style={{ height: `${(PROJECTS.length - 1) * 100}vh` }}
+        style={{ height: `${(PROJECTS.length - 1) * 45}vh` }}
         className="relative"
       >
         <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
