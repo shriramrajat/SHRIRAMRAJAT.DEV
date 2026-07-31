@@ -168,11 +168,6 @@ export default function WorkDirectory() {
   }, []);
 
   const { scrollYProgress } = useScroll({ target: wrapperRef });
-
-  const totalRailW = PROJECTS.length * CARD_W + (PROJECTS.length - 1) * CARD_GAP + RAIL_PAD;
-  const endX = Math.min(0, viewW - totalRailW);   // never positive
-
-  const x = useTransform(scrollYProgress, [0, 1], [0, endX]);
   
   // Current card index (1-based) derived from scroll progress
   const currentIdx = useTransform(
@@ -235,97 +230,20 @@ export default function WorkDirectory() {
 
 
           {/* ── Card rail ─────────────────────────────────────────────────── */}
-          <motion.div
-            className="flex items-center"
-            style={{
-              x,
-              paddingLeft: RAIL_PAD,
-              gap: CARD_GAP,
-              width: "max-content",
-              perspective: 1200,
-            }}
-          >
-            {PROJECTS.map((p, i) => (
-              <div
-                key={p.id}
-                className="flex-shrink-0 rounded-[24px] relative group cursor-default p-[1px] overflow-hidden"
-                style={{
-                  width: CARD_W,
-                  height: 520,
-                  boxShadow: `0 0 40px ${p.accentColor}`,
-                }}
-              >
-                {/* Glitter Edge Animation */}
-                <div 
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] animate-[spin_4s_linear_infinite] opacity-30 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background: `conic-gradient(from 0deg, transparent 70%, ${p.accentColor.replace(/0\.[0-9]+/, '1')} 100%)`
-                  }} 
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="w-full h-full relative pointer-events-auto" style={{ perspective: 1200 }}>
+              {PROJECTS.map((p, i) => (
+                <CurvedCard
+                  key={p.id}
+                  p={p}
+                  index={i}
+                  total={PROJECTS.length}
+                  scrollYProgress={scrollYProgress}
+                  viewW={viewW}
                 />
-
-                {/* Inner Card content container */}
-                <div 
-                  className="relative z-10 h-full w-full rounded-[24px] overflow-hidden flex flex-col p-8 sm:p-10"
-                  style={{
-                    backgroundColor: "#0c0c0f",
-                    boxShadow: `inset 0 0 0 1px ${p.borderColor}`,
-                  }}
-                >
-                  {/* Subtle accent glow bg */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                    style={{ background: `radial-gradient(ellipse at 60% 30%, ${p.accentColor} 0%, transparent 70%)` }}
-                  />
-
-                  {/* Large background number */}
-                  <div className={`absolute top-4 right-6 font-mono font-bold text-[110px] leading-none select-none pointer-events-none ${p.numColor} transition-all duration-500 group-hover:scale-105 group-hover:text-white/5`}>
-                    {p.num}
-                  </div>
-
-                  {/* Header */}
-                  <div className="relative z-10 flex flex-col gap-3 mb-6">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <span className={`font-mono text-[10px] border px-2 py-0.5 rounded-full flex items-center gap-1.5 ${p.badgeClass}`}>
-                        {p.badgeDot && <span className={`w-1.5 h-1.5 rounded-full ${p.dotClass}`} />}
-                        {p.badge}
-                      </span>
-                    </div>
-                    <h2 className="font-mono text-3xl font-bold text-white leading-tight tracking-tight">
-                      {p.name}
-                    </h2>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-slate-400 font-sans text-sm leading-relaxed flex-1">
-                    {p.description}
-                  </p>
-
-                  {/* Divider */}
-                  <div className="my-6 h-px bg-white/5" />
-
-                  {/* Tech + Focus */}
-                  <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[9px] text-slate-600 font-mono uppercase tracking-widest">Tech Stack</span>
-                      <span className="text-xs text-white font-mono leading-relaxed">{p.techStack}</span>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[9px] text-slate-600 font-mono uppercase tracking-widest">Focus</span>
-                      <span className="text-xs text-white font-mono leading-relaxed">{p.focus}</span>
-                    </div>
-                  </div>
-
-                  {/* Link */}
-                  <Link
-                    href={p.href}
-                    className={`font-mono text-sm ${p.linkColor} flex items-center gap-2 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all w-fit`}
-                  >
-                    {p.linkLabel} &rarr;
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </motion.div>
+              ))}
+            </div>
+          </div>
 
           {/* ── Bottom progress bar ──────────────────────────────────────── */}
           <div className="absolute bottom-8 left-0 right-0 px-8 sm:px-12 z-20 flex items-center gap-4">
