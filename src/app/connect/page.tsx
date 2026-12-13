@@ -31,7 +31,7 @@ export default function ConnectPage() {
     { name: "LinkedIn", handle: "Rajat Shriram", url: "https://linkedin.com/in/shriramrajat", role: "Professional Network & Business Log", color: "hover:border-[#0077B5]/50 shadow-[#0077B5]/5", icon: "💼" },
     { name: "X (Twitter)", handle: "@shriramrajat", url: "https://x.com/shriramrajat", role: "Short-form Systems Logging", color: "hover:border-white/30 shadow-white/5", icon: "🐦" },
     { name: "Email", handle: "rajatshriram7@gmail.com", url: "mailto:rajatshriram7@gmail.com", role: "Direct Secure Channel", color: "hover:border-red-500/40 shadow-red-500/5", icon: "✉️" },
-    { name: "Instagram", handle: "@shriramrajat", url: "https://instagram.com/shriramrajat", role: "Visual Edge & Photography", color: "hover:border-pink-500/40 shadow-pink-500/5", icon: "📸" },
+    { name: "Instagram", handle: "@shriram_rajat", url: "https://www.instagram.com/shriram_rajat/", role: "Visual Edge & Photography", color: "hover:border-pink-500/40 shadow-pink-500/5", icon: "📸" },
   ];
 
   return (
@@ -121,14 +121,14 @@ export default function ConnectPage() {
                  <div className="flex flex-col gap-3 relative z-10">
                    <h3 className="font-mono text-2xl text-white">Curriculum Vitae</h3>
                    <p className="text-slate-400 font-sans text-sm max-w-sm">
-                     Download the formalized JSON of my career, infrastructure stack, and architectural decisions.
+                     Available on request. Reach out via email for a current copy of my resume.
                    </p>
                  </div>
-                 {/* Replace this href later with your actual resume public URL */}
-                 <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="relative z-10 shrink-0 w-full sm:w-auto">
-                    <button className="w-full sm:w-auto px-8 py-3 bg-white text-black font-mono font-bold text-sm tracking-wider uppercase rounded hover:bg-accent hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all duration-300">
-                      Pull PDF
-                    </button>
+                 <a
+                   href="mailto:rajatshriram7@gmail.com?subject=Resume%20Request"
+                   className="relative z-10 shrink-0 w-full sm:w-auto px-8 py-3 bg-white text-black font-mono font-bold text-sm tracking-wider uppercase rounded hover:bg-accent hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all duration-300 text-center"
+                 >
+                   Request CV
                  </a>
                </div>
             </div>
