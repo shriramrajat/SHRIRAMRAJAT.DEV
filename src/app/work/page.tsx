@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useMotionValueEvent, MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValueEvent, useReducedMotion, MotionValue } from "framer-motion";
 
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -11,34 +11,16 @@ const RAIL_PAD = 80;  // px left padding on rail
 
 const PROJECTS = [
   {
-    id: "repoready",
-    num: "01",
-    name: "RepoReady",
-    badge: "Primary",
-    badgeDot: true,
-    badgeClass: "text-accent border-accent/30 bg-accent/10",
-    dotClass: "bg-accent animate-pulse",
-    numColor: "text-accent/10",
-    accentColor: "rgba(0,255,136,0.12)",
-    borderColor: "#00ff8833",
-    linkColor: "text-accent",
-    href: "/repoready",
-    linkLabel: "View Live Platform",
-    techStack: "Next.js, Tailwind, LLM API",
-    focus: "Prompt Engineering, UX",
-    description: "Translating your rough GitHub commits into hard-hitting resume points and verifiable engineering credibility scoring. No more underselling your commits.",
-  },
-  {
     id: "sentinelstack",
-    num: "02",
+    num: "01",
     name: "SentinelStack",
     badge: "High Concurrency",
-    badgeDot: false,
+    badgeDot: true,
     badgeClass: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-    dotClass: "",
+    dotClass: "bg-emerald-400 animate-pulse",
     numColor: "text-emerald-400/10",
-    accentColor: "rgba(52,211,153,0.06)",
-    borderColor: "#ffffff1a",
+    accentColor: "rgba(52,211,153,0.12)",
+    borderColor: "#34d39933",
     linkColor: "text-emerald-400",
     href: "/work/sentinelstack",
     linkLabel: "Read Case Study",
@@ -48,15 +30,15 @@ const PROJECTS = [
   },
   {
     id: "sentinelqueue",
-    num: "03",
+    num: "02",
     name: "SentinelQueue",
     badge: "Distributed Queue",
-    badgeDot: false,
+    badgeDot: true,
     badgeClass: "text-teal-400 border-teal-500/30 bg-teal-500/10",
-    dotClass: "",
+    dotClass: "bg-teal-400 animate-pulse",
     numColor: "text-teal-400/10",
-    accentColor: "rgba(45,212,191,0.06)",
-    borderColor: "#ffffff1a",
+    accentColor: "rgba(45,212,191,0.12)",
+    borderColor: "#2dd4bf33",
     linkColor: "text-teal-400",
     href: "/work/sentinelqueue",
     linkLabel: "Read Case Study",
@@ -66,15 +48,15 @@ const PROJECTS = [
   },
   {
     id: "configsentinel",
-    num: "04",
+    num: "03",
     name: "ConfigSentinel",
     badge: "Network Security",
-    badgeDot: false,
+    badgeDot: true,
     badgeClass: "text-sky-400 border-sky-500/30 bg-sky-500/10",
-    dotClass: "",
+    dotClass: "bg-sky-400 animate-pulse",
     numColor: "text-sky-400/10",
-    accentColor: "rgba(56,189,248,0.06)",
-    borderColor: "#ffffff1a",
+    accentColor: "rgba(56,189,248,0.12)",
+    borderColor: "#38bdf833",
     linkColor: "text-sky-400",
     href: "/work/configsentinel",
     linkLabel: "Read Case Study",
@@ -83,8 +65,26 @@ const PROJECTS = [
     description: "An AI-assisted network configuration security platform focused on multi-vendor configuration analysis, deterministic compliance checks, risk assessment, and configuration drift detection.",
   },
   {
+    id: "repoready",
+    num: "04",
+    name: "RepoReady",
+    badge: "Primary",
+    badgeDot: false,
+    badgeClass: "text-accent border-accent/30 bg-accent/10",
+    dotClass: "",
+    numColor: "text-accent/10",
+    accentColor: "rgba(0,255,136,0.06)",
+    borderColor: "#ffffff1a",
+    linkColor: "text-accent",
+    href: "/repoready",
+    linkLabel: "View Live Platform",
+    techStack: "Next.js, Tailwind, LLM API",
+    focus: "Prompt Engineering, UX",
+    description: "Translating your rough GitHub commits into hard-hitting resume points and verifiable engineering credibility scoring. No more underselling your commits.",
+  },
+  {
     id: "rajatbuilds",
-    num: "03",
+    num: "05",
     name: "Backend Playground",
     badge: "Performance Testing",
     badgeDot: false,
@@ -102,7 +102,7 @@ const PROJECTS = [
   },
   {
     id: "sentinelauth",
-    num: "04",
+    num: "06",
     name: "SentinelAuth",
     badge: "Identity Service",
     badgeDot: false,
@@ -120,7 +120,7 @@ const PROJECTS = [
   },
   {
     id: "sentinelrate",
-    num: "05",
+    num: "07",
     name: "SentinelRate",
     badge: "Rate Limiter Middleware",
     badgeDot: false,
@@ -138,7 +138,7 @@ const PROJECTS = [
   },
   {
     id: "apimonitor",
-    num: "06",
+    num: "08",
     name: "API Monitor System",
     badge: "Observability Platform",
     badgeDot: false,
@@ -155,8 +155,26 @@ const PROJECTS = [
     description: "A decoupled observability architecture capturing request latency and error distributions asynchronously. Pre-calculated aggregates, custom telemetry dashboards, and incident summarizations.",
   },
   {
+    id: "cryptosentinel",
+    num: "09",
+    name: "CryptoSentinel",
+    badge: "Cryptographic Discovery",
+    badgeDot: false,
+    badgeClass: "text-amber-400 border-amber-500/30 bg-amber-500/10",
+    dotClass: "",
+    numColor: "text-amber-400/10",
+    accentColor: "rgba(251,191,36,0.06)",
+    borderColor: "#ffffff1a",
+    linkColor: "text-amber-400",
+    href: "/work/cryptosentinel",
+    linkLabel: "Read Case Study",
+    techStack: "Python, FastAPI, React, TypeScript, cryptography, Pytest",
+    focus: "AST & Regex Scanning, Tech Lead (Team)",
+    description: "An enterprise cryptographic discovery and analysis tool (ECDAT) built for SIH 26164 with Rajat as Tech Lead alongside teammates Rohan (Scanner) and Matin (Validation). Scans codebases via Python AST and multi-language regexes to inventory algorithms and PEM/X.509 assets.",
+  },
+  {
     id: "resumeanalyzer",
-    num: "07",
+    num: "10",
     name: "AI Resume Analyzer",
     badge: "AI / Resume Analysis",
     badgeDot: false,
@@ -174,7 +192,7 @@ const PROJECTS = [
   },
   {
     id: "jarvis",
-    num: "07",
+    num: "11",
     name: "JARVIS OS",
     badge: "Active Build",
     badgeDot: true,
@@ -214,9 +232,62 @@ interface CurvedCardProps {
   total: number;
   scrollYProgress: MotionValue<number>;
   viewW: number;
+  reducedMotion: boolean | null;
 }
 
-function CurvedCard({ p, index, total, scrollYProgress, viewW }: CurvedCardProps) {
+function MobileProjectCard({ p }: { p: typeof PROJECTS[0] }) {
+  return (
+    <article
+      className="relative w-full rounded-[20px] overflow-hidden p-5 sm:p-6 flex flex-col gap-4"
+      style={{
+        backgroundColor: "#0c0c0f",
+        boxShadow: `inset 0 0 0 1px ${p.borderColor}, 0 0 28px ${p.accentColor}`,
+      }}
+    >
+      <div className={`absolute top-3 right-4 font-mono font-bold text-6xl leading-none select-none pointer-events-none ${p.numColor}`}>
+        {p.num}
+      </div>
+
+      <div className="relative z-10 flex flex-col gap-2.5 pr-12">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={`font-mono text-[10px] border px-2 py-0.5 rounded-full flex items-center gap-1.5 ${p.badgeClass}`}>
+            {p.badgeDot && <span className={`w-1.5 h-1.5 rounded-full ${p.dotClass}`} />}
+            {p.badge}
+          </span>
+        </div>
+        <h2 className="font-mono text-2xl font-bold text-white leading-tight tracking-tight">
+          {p.name}
+        </h2>
+      </div>
+
+      <p className="relative z-10 text-slate-400 font-sans text-sm leading-relaxed">
+        {p.description}
+      </p>
+
+      <div className="relative z-10 h-px bg-white/5" />
+
+      <div className="relative z-10 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
+        <div className="flex flex-col gap-1">
+          <span className="text-[9px] text-slate-600 font-mono uppercase tracking-widest">Tech Stack</span>
+          <span className="text-xs text-white font-mono leading-relaxed">{p.techStack}</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="text-[9px] text-slate-600 font-mono uppercase tracking-widest">Focus</span>
+          <span className="text-xs text-white font-mono leading-relaxed">{p.focus}</span>
+        </div>
+      </div>
+
+      <Link
+        href={p.href}
+        className={`relative z-10 font-mono text-sm ${p.linkColor} inline-flex items-center gap-2 py-1.5 w-fit active:opacity-80 transition-opacity`}
+      >
+        {p.linkLabel} &rarr;
+      </Link>
+    </article>
+  );
+}
+
+function CurvedCard({ p, index, total, scrollYProgress, viewW, reducedMotion }: CurvedCardProps) {
   // cameraX goes exactly far enough so the last card perfectly centers at the end
   const maxCameraX = (total - 1) * (CARD_W + CARD_GAP);
   const cameraX = useTransform(scrollYProgress, [0, 1], [0, maxCameraX]);
@@ -229,11 +300,13 @@ function CurvedCard({ p, index, total, scrollYProgress, viewW }: CurvedCardProps
   
   const BEND_PX = 180; 
   const y = useTransform(offsetX, (ox) => {
+    if (reducedMotion) return 0;
     const normalized = ox / (viewW / 2);
     return Math.pow(normalized, 2) * BEND_PX;
   });
   
   const rotateZ = useTransform(offsetX, (ox) => {
+    if (reducedMotion) return 0;
     const normalized = ox / (viewW / 2);
     return normalized * 12; // Max 12 degrees tilt at edges
   });
@@ -254,7 +327,7 @@ function CurvedCard({ p, index, total, scrollYProgress, viewW }: CurvedCardProps
     >
       {/* Glitter Edge Animation */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] animate-[spin_4s_linear_infinite] opacity-30 group-hover:opacity-100 transition-opacity duration-500"
+        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] opacity-30 group-hover:opacity-100 transition-opacity duration-500 ${reducedMotion ? "" : "animate-[spin_4s_linear_infinite]"}`}
         style={{
           background: `conic-gradient(from 0deg, transparent 70%, ${p.accentColor.replace(/0\.[0-9]+/, '1')} 100%)`
         }} 
@@ -328,6 +401,7 @@ function CurvedCard({ p, index, total, scrollYProgress, viewW }: CurvedCardProps
 export default function WorkDirectory() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [viewW, setViewW] = useState(1280);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     setViewW(window.innerWidth);
@@ -346,40 +420,47 @@ export default function WorkDirectory() {
   );
 
   return (
-    <main className="bg-[#0c0c0f] selection:bg-accent selection:text-black font-sans">
+    <main className="bg-[#0c0c0f] selection:bg-accent selection:text-black font-sans overflow-x-hidden">
       {/* Grid bg */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-[0.035]">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:32px_32px]" />
       </div>
 
       {/* ── Nav ─────────────────────────────────────────────────────────────── */}
-      <nav className="sticky top-0 z-50 w-full flex justify-between items-center px-6 sm:px-12 py-7 border-b border-white/5 bg-[#0c0c0f]/95 backdrop-blur-md">
-        <Link href="/" className="font-mono text-white/50 hover:text-white transition-colors text-sm group flex items-center gap-2">
+      <nav className="sticky top-0 z-50 w-full flex justify-between items-center px-4 sm:px-6 md:px-12 py-5 sm:py-7 border-b border-white/5 bg-[#0c0c0f]/95 backdrop-blur-md">
+        <Link href="/" className="font-mono text-white/50 hover:text-white transition-colors text-xs sm:text-sm group flex items-center gap-2">
           <span className="group-hover:-translate-x-1 transition-transform duration-300">&larr;</span>
           Return to Root
         </Link>
-        <span className="text-white/30 font-mono text-xs uppercase tracking-widest">/work_directory</span>
+        <span className="text-white/30 font-mono text-[11px] sm:text-xs uppercase tracking-widest">/work_directory</span>
       </nav>
 
       {/* ── Header (scrolls away) ────────────────────────────────────────────── */}
-      <div className="w-full max-w-5xl mx-auto px-6 pt-14 pb-10 relative z-10">
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-6 sm:pb-10 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.55 }}
           className="flex flex-col gap-3"
         >
-          <h1 className="text-5xl sm:text-6xl font-mono font-bold text-white tracking-tighter">
+          <h1 className="text-3xl min-[400px]:text-4xl sm:text-6xl font-mono font-bold text-white tracking-tighter">
             Architectured Systems.
           </h1>
-          <p className="font-sans text-slate-400 text-base max-w-xl">
+          <p className="font-sans text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
             Deep-dive engineering case studies — infrastructure, latency optimizations, and production-grade deployments.
-            <span className="text-white/30 ml-2 font-mono text-sm">↓ scroll to browse</span>
+            <span className="hidden md:inline text-white/30 ml-2 font-mono text-sm">↓ scroll to browse</span>
           </p>
         </motion.div>
       </div>
 
-      {/* ── Horizontal scroll section ────────────────────────────────────────── */}
+      {/* ── Mobile vertical project list (< 768px) ───────────────────────────── */}
+      <div className="md:hidden flex flex-col gap-5 px-4 sm:px-6 pb-14 relative z-10">
+        {PROJECTS.map((p) => (
+          <MobileProjectCard key={p.id} p={p} />
+        ))}
+      </div>
+
+      {/* ── Desktop/Tablet horizontal scroll section (>= 768px) ──────────────── */}
       {/*
         Wrapper height controls the scroll distance required.
         Lower multiplier (e.g. 45vh) means less scrolling needed per card transition.
@@ -387,7 +468,7 @@ export default function WorkDirectory() {
       <div
         ref={wrapperRef}
         style={{ height: `${(PROJECTS.length - 1) * 45}vh` }}
-        className="relative"
+        className="relative hidden md:block"
       >
         <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
 
@@ -408,6 +489,7 @@ export default function WorkDirectory() {
                   total={PROJECTS.length}
                   scrollYProgress={scrollYProgress}
                   viewW={viewW}
+                  reducedMotion={prefersReducedMotion}
                 />
               ))}
             </div>
@@ -430,7 +512,7 @@ export default function WorkDirectory() {
       </div>
 
       {/* ── Footer spacer ───────────────────────────────────────────────────── */}
-      <div className="h-24" />
+      <div className="hidden md:block h-24" />
     </main>
   );
 }
