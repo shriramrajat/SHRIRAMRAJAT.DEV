@@ -62,7 +62,7 @@ export default function Home() {
                   }}
                   className="text-accent font-mono text-xs sm:text-sm tracking-widest uppercase opacity-90 flex"
                 >
-                  {Array.from("System Online // 2nd Year Eng @ Pune").map((char, index) => (
+                  {Array.from("BACKEND & SYSTEMS ENGINEERING // PUNE, INDIA").map((char, index) => (
                     <motion.span 
                       key={index} 
                       variants={{
@@ -85,7 +85,7 @@ export default function Home() {
                   transition={{ type: "spring", damping: 12, stiffness: 100 }}
                   className="text-5xl sm:text-6xl lg:text-7xl font-mono font-bold tracking-tighter text-white"
                 >
-                  Shriramrajat.
+                  I build systems, not just applications.
                 </motion.h1>
               </div>
 
@@ -97,20 +97,8 @@ export default function Home() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="text-xl sm:text-2xl text-slate-300 font-sans mt-2 font-medium"
               >
-                Backend Infrastructure. Building deterministic systems.
+                Backend & Systems Engineer focused on distributed systems, API infrastructure and reliable software.
               </motion.h2>
-
-              <motion.p 
-                variants={{
-                  hidden: { opacity: 0, y: 15 },
-                  visible: { opacity: 1, y: 0 }
-                }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="text-base sm:text-lg text-slate-400 mt-4 font-sans leading-relaxed max-w-2xl"
-              >
-                I don&apos;t want a cubicle. I want to architect pipelines that scale. 
-                Currently focused on API gateway performance, hard observability, and high-concurrency Micro-SaaS architecture.
-              </motion.p>
             </motion.section>
 
             {/* Featured Work Spotlight */}
@@ -122,9 +110,6 @@ export default function Home() {
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <h3 className="font-mono text-xl text-white">Featured Product</h3>
-                <span className="bg-accent/10 border border-accent/20 text-accent font-mono text-[10px] sm:text-xs px-2.5 py-1 rounded flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span> Active Build
-                </span>
               </div>
 
               <Link href="/repoready">
@@ -142,6 +127,16 @@ export default function Home() {
                     <p className="font-sans text-slate-400 text-base sm:text-lg leading-relaxed">
                       Converts your entire undocumented GitHub repository into a verifiable engineering score (0-100) and recruiter-grade resume syntax.
                     </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {["FastAPI", "PostgreSQL", "React", "TypeScript"].map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-xs text-slate-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                     <div className="flex items-center gap-2 mt-2 text-accent font-mono text-sm opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
                       <span>View Full Product</span>
                       <span>&rarr;</span>
