@@ -15,8 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Shriramrajat | Anti-9-to-5 Builder",
-  description: "Creator portfolio of Shriramrajat, a 2nd-year engineering student in Pune rejecting the 9-5.",
+  title: "Rajat Shriram | Backend & Systems Engineer",
+  description:
+    "Rajat Shriram is a Backend & Systems Engineer focused on API infrastructure, distributed systems, backend development, and reliable software engineering.",
 };
 
 export default function RootLayout({

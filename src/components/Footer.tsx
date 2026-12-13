@@ -18,24 +18,20 @@ export default function Footer() {
               If you value high-concurrency systems, deterministic observability, and raw backend performance, let's talk.
             </p>
             <div className="flex flex-wrap items-center gap-4 mt-4">
-              <Link href="mailto:rajat@example.com">
-                <motion.button 
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-accent text-[#08080a] font-mono font-bold px-6 py-3 rounded text-sm hover:brightness-110 transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(0,255,136,0.3)]"
-                >
-                  <div className="w-2 h-2 rounded-full bg-[#08080a] animate-pulse"></div>
-                  Open For Engineering Roles
-                </motion.button>
+              <Link
+                href="/connect"
+                className="bg-accent text-[#08080a] font-mono font-bold px-6 py-3 rounded text-sm hover:brightness-110 hover:scale-[1.03] active:scale-[0.97] transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(0,255,136,0.3)]"
+              >
+                <div className="w-2 h-2 rounded-full bg-[#08080a] animate-pulse"></div>
+                Open For Engineering Roles
               </Link>
-              <Link href="https://repoready.online" target="_blank">
-                <motion.button 
-                  whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.05)" }}
-                  whileTap={{ scale: 0.98 }}
-                  className="bg-transparent text-white font-mono font-medium px-6 py-3 rounded text-sm hover:text-accent border border-white/10 transition-all"
-                >
-                  Launch RepoReady &rarr;
-                </motion.button>
+              <Link
+                href="https://repoready.online"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-transparent text-white font-mono font-medium px-6 py-3 rounded text-sm hover:text-accent hover:bg-white/5 border border-white/10 transition-all"
+              >
+                Launch RepoReady &rarr;
               </Link>
             </div>
           </div>

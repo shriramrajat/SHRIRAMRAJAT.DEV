@@ -410,7 +410,10 @@ export default function WorkDirectory() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: wrapperRef });
+  const { scrollYProgress } = useScroll({
+    target: wrapperRef,
+    offset: ["start start", "end end"],
+  });
   
   // Current card index (1-based) derived from scroll progress
   const currentIdx = useTransform(
@@ -420,7 +423,7 @@ export default function WorkDirectory() {
   );
 
   return (
-    <main className="bg-[#0c0c0f] selection:bg-accent selection:text-black font-sans overflow-x-hidden">
+    <main className="bg-[#0c0c0f] selection:bg-accent selection:text-black font-sans overflow-x-clip">
       {/* Grid bg */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-[0.035]">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:32px_32px]" />
@@ -462,18 +465,20 @@ export default function WorkDirectory() {
 
       {/* ── Desktop/Tablet horizontal scroll section (>= 768px) ──────────────── */}
       {/*
-        Wrapper height controls the scroll distance required.
-        Lower multiplier (e.g. 45vh) means less scrolling needed per card transition.
+        Wrapper height = 100vh (pinned viewport) + scaled horizontal travel distance
+        so vertical scrolling drives the full horizontal track while pinned.
       */}
       <div
         ref={wrapperRef}
-        style={{ height: `${(PROJECTS.length - 1) * 45}vh` }}
+        style={{
+          height: `calc(100vh + ${Math.round((PROJECTS.length - 1) * (CARD_W + CARD_GAP) * 0.75)}px)`,
+        }}
         className="relative hidden md:block"
       >
         <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
 
-          {/* Card counter top-right */}
-          <div className="absolute top-6 right-8 z-20 flex items-center gap-2 font-mono text-xs text-white/30">
+          {/* Card counter top-right (clears sticky nav) */}
+          <div className="absolute top-24 right-8 z-20 flex items-center gap-2 font-mono text-xs text-white/30">
             <CardCounter scrollYProgress={scrollYProgress} total={PROJECTS.length} />
           </div>
 
