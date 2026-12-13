@@ -198,7 +198,7 @@ export default function APIMonitorCaseStudy() {
                    <div className="h-4 w-[2px] bg-white/20"></div>
                    <div className="border border-emerald-500/30 bg-emerald-500/5 text-emerald-400 font-mono p-4 rounded text-xs text-center w-48 mt-2">
                      HTTP Response Delivered
-                     <div className="text-[9px] text-slate-500 mt-1">Latency Overhead: ~0.15ms</div>
+                     <div className="text-[9px] text-slate-500 mt-1">Delivered before DB write</div>
                    </div>
                 </div>
 
@@ -369,7 +369,7 @@ export default function APIMonitorCaseStudy() {
             <Link href="/work" className="font-mono text-white border border-white/20 bg-white/5 px-8 py-3 rounded hover:bg-white/10 transition-colors text-sm">
               Work Directory
             </Link>
-            <a href="https://github.com/shriramrajat/api-moniter-system" target="_blank" rel="noopener noreferrer" className="font-mono text-black bg-amber-400 px-8 py-3 rounded hover:bg-amber-350 transition-colors font-bold shadow-[0_0_15px_rgba(245,158,11,0.3)] text-sm">
+            <a href="https://github.com/shriramrajat/API_MONITORING_SYSTEM" target="_blank" rel="noopener noreferrer" className="font-mono text-black bg-amber-400 px-8 py-3 rounded hover:bg-amber-350 transition-colors font-bold shadow-[0_0_15px_rgba(245,158,11,0.3)] text-sm">
               View Repository &rarr;
             </a>
           </div>

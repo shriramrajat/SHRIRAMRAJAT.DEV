@@ -212,8 +212,8 @@ export default function SentinelAuthCaseStudy() {
                     <span className="text-slate-500 mt-1">CPU-bound decryption task</span>
                   </div>
                   <div className="bg-black/50 border border-white/10 p-4 rounded text-slate-300 font-mono text-xs flex flex-col items-center justify-center text-center">
-                    <span className="font-bold text-white">Async Request Logger</span>
-                    <span className="text-slate-500 mt-1">Pushes log record context to DB queue</span>
+                    <span className="font-bold text-white">Request Logger Middleware</span>
+                    <span className="text-slate-500 mt-1">Logs request metadata synchronously to PostgreSQL</span>
                   </div>
                 </div>
              </div>
@@ -364,7 +364,7 @@ export default function SentinelAuthCaseStudy() {
             <Link href="/work" className="font-mono text-white border border-white/20 bg-white/5 px-8 py-3 rounded hover:bg-white/10 transition-colors text-sm">
               Work Directory
             </Link>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="font-mono text-black bg-violet-400 px-8 py-3 rounded hover:bg-violet-350 transition-colors font-bold shadow-[0_0_15px_rgba(139,92,246,0.3)] text-sm">
+            <a href="https://github.com/shriramrajat/SENTINELAUTH" target="_blank" rel="noopener noreferrer" className="font-mono text-black bg-violet-400 px-8 py-3 rounded hover:bg-violet-350 transition-colors font-bold shadow-[0_0_15px_rgba(139,92,246,0.3)] text-sm">
               View Repository &rarr;
             </a>
           </div>

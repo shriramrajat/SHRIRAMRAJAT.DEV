@@ -108,7 +108,7 @@ export default function SentinelStackCaseStudy() {
         </motion.header>
 
         {/* Core Philosophy Section */}
-        <motion.section 
+        <motion.section
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -137,7 +137,7 @@ export default function SentinelStackCaseStudy() {
         </motion.section>
 
         {/* Visual Architecture Diagram */}
-        <motion.section 
+        <motion.section
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -228,7 +228,7 @@ export default function SentinelStackCaseStudy() {
         </motion.section>
 
         {/* Deep Dive Engineering Constraint Grid */}
-        <motion.section 
+        <motion.section
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -281,7 +281,7 @@ export default function SentinelStackCaseStudy() {
         </motion.section>
 
         {/* Honest Limitations & Scalability Section */}
-        <motion.section 
+        <motion.section
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -299,8 +299,8 @@ export default function SentinelStackCaseStudy() {
                 </h3>
                 <p className="text-slate-300 leading-relaxed text-lg">
                   My core thesis: AI should explain incidents, not detect them. 
-                  When Prometheus detects a hard threshold breach (e.g. error rate spikes), 
-                  it triggers an LLM summarization pipeline. The AI reads the localized log buffer and outputs a human-readable diagnosis Slack alert. It remains out of the critical request path.
+                  When hard threshold rules record an active incident,
+                  the AI service reads recent aggregated request metrics, generates a structured root-cause summary and mitigation steps, caches the result in Redis, and persists it to PostgreSQL for the dashboard. It remains out of the critical request path.
                 </p>
               </div>
               
@@ -314,6 +314,28 @@ export default function SentinelStackCaseStudy() {
               </div>
             </div>
             
+          </div>
+        </motion.section>
+
+        {/* CTA Section */}
+        <motion.section
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={fadeUp}
+          className="flex flex-col items-center justify-center text-center gap-6 py-12 border-t border-white/10"
+        >
+          <h2 className="text-3xl sm:text-4xl font-mono text-white">Inspect the Gateway?</h2>
+          <p className="text-slate-400 max-w-lg text-sm">
+            Read the source documentation or return back to the main case studies directory index.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 mt-4">
+            <Link href="/work" className="font-mono text-white border border-white/20 bg-white/5 px-8 py-3 rounded hover:bg-white/10 transition-colors text-sm">
+              Work Directory
+            </Link>
+            <a href="https://github.com/shriramrajat/SENTINELSTACK" target="_blank" rel="noopener noreferrer" className="font-mono text-black bg-emerald-400 px-8 py-3 rounded hover:bg-emerald-300 transition-colors font-bold shadow-[0_0_15px_rgba(52,211,153,0.3)] text-sm">
+              View Repository &rarr;
+            </a>
           </div>
         </motion.section>
 

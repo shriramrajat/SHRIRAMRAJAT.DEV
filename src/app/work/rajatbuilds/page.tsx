@@ -297,12 +297,12 @@ export default function RajatBuildsCaseStudy() {
         >
           <h2 className="text-3xl sm:text-4xl font-mono text-white">Want to break your API?</h2>
           <div className="flex flex-col sm:flex-row gap-4 mt-4">
-            <Link href="#" className="font-mono text-black bg-accent px-8 py-3 rounded hover:bg-emerald-400 transition-colors font-bold shadow-[0_0_15px_rgba(0,255,136,0.3)]">
+            <a href="https://rajat-builds.vercel.app" target="_blank" rel="noopener noreferrer" className="font-mono text-black bg-accent px-8 py-3 rounded hover:bg-emerald-400 transition-colors font-bold shadow-[0_0_15px_rgba(0,255,136,0.3)]">
               Try the Playground
-            </Link>
-            <Link href="#" className="font-mono text-slate-300 border border-white/20 bg-white/5 px-8 py-3 rounded hover:bg-white/10 transition-colors">
+            </a>
+            <a href="https://github.com/shriramrajat/RAJATBUILDS" target="_blank" rel="noopener noreferrer" className="font-mono text-slate-300 border border-white/20 bg-white/5 px-8 py-3 rounded hover:bg-white/10 transition-colors">
               View Source &rarr;
-            </Link>
+            </a>
           </div>
         </motion.section>
 
